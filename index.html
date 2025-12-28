@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dogs.garden</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="gridlines" aria-hidden="true"></div>
+  <header>
+    <div class="brand">
+      <div class="logo"><span class="dot"></span> dogs.garden</div>
+      <div class="tagline">glassy retro yard for vibecoding</div>
+    </div>
+      <div class="status-bar">
+        <div class="badge">cursor chase</div>
+        <div class="status-pill"><span class="dot"></span><span id="dog-count">dogs: 0</span></div>
+      <div class="status-pill"><span class="dot"></span><span id="speed-readout">speed: 0</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Yard controls</h2>
+      <div class="control-grid">
+        <button id="add-dog">+ add dog</button>
+        <button id="remove-dog">− remove dog</button>
+        <button id="scatter-dogs">scatter dogs</button>
+        <button id="regrow-grass">regrow grass</button>
+        <button id="calm">calm</button>
+        <button id="hype">hype</button>
+      </div>
+
+      <div class="slider">
+        <label for="speed">speed</label>
+        <input type="range" id="speed" min="60" max="240" value="140">
+        <output id="speed-output">140</output>
+      </div>
+      <div class="slider">
+        <label for="size">dog size</label>
+        <input type="range" id="size" min="48" max="128" value="88">
+        <output id="size-output">88</output>
+      </div>
+      <div class="slider">
+        <label for="jitter">wander</label>
+        <input type="range" id="jitter" min="0" max="40" value="12">
+        <output id="jitter-output">12</output>
+      </div>
+
+      <div class="control-grid">
+        <label class="toggle">trails <input type="checkbox" id="trails" checked></label>
+        <label class="toggle">glow <input type="checkbox" id="glow" checked></label>
+        <label class="toggle">auto spawn <input type="checkbox" id="autos" checked></label>
+        <label class="toggle">bounded <input type="checkbox" id="bounded" checked></label>
+      </div>
+      <small>Drop your own clipart into <code>assets/dog.png</code> and <code>assets/grass.png</code> to swap in custom art without touching the code.</small>
+    </section>
+
+    <section class="yard">
+      <div id="field">
+        <div id="grass-layer"></div>
+        <div id="trail-layer"></div>
+        <div id="dogs-layer"></div>
+        <div class="cursor-dot" id="cursor-dot"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
